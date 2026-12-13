@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #080809;
+  --color-ink-2: #0c0c0e;
+  --color-surface: #111113;
+  --color-raised: #1b1b1e;
+  --color-line: #262628;
+  --color-porcelain: #f5f5f7;
+  --color-mist: #a1a1aa;
+  --color-ash: #7d7d87; /* the brief's #71717a, lifted to AA contrast on #080809 */
+  --color-silver: #7fb0ff; /* brand blue (was silver) */
+  --color-ok: #7fa38c;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html { -webkit-text-size-adjust: 100%; background: var(--color-ink); color: var(--color-porcelain); color-scheme: dark; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+body { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; min-height: 100svh; }
+::selection { background: #4d8dff; color: #080809; }
+:focus-visible { outline: 1.5px solid #4d8dff; outline-offset: 3px; border-radius: 6px; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+
+@layer components {
+  .frame { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+  .t-display { font-size: clamp(48px, 8.4vw, 128px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 600; }
+  .t-h2 { font-size: clamp(34px, 4.6vw, 64px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; }
+  .t-h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; }
+  .t-lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; letter-spacing: -0.012em; color: var(--color-mist); }
+  .t-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ash); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* buttons: machined, not pills */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; user-select: none; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { color: #ffffff; background: linear-gradient(180deg, #6ea2ff 0%, #2f6fe8 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.25), 0 8px 24px -10px rgba(77,141,255,0.55); }
+  .btn-quiet { color: var(--color-porcelain); background: #141416; box-shadow: inset 0 0 0 1px #2a2a2d, inset 0 1px 0 rgba(255,255,255,0.05); }
+  .btn-sm { height: 36px; padding: 0 14px; border-radius: 10px; font-size: 14px; }
+  .btn[disabled] { opacity: 0.45; pointer-events: none; }
+
+  /* titanium plate: the only "card" — machined edge, no glow */
+  .plate { background: linear-gradient(180deg, #121214 0%, #0e0e10 100%); border-radius: 18px; box-shadow: inset 0 0 0 1px #232326, inset 0 1px 0 rgba(255,255,255,0.045); }
+  .field { width: 100%; height: 48px; border-radius: 12px; background: #0b0b0d; padding: 0 14px; color: var(--color-porcelain); box-shadow: inset 0 0 0 1px #26262a; transition: box-shadow 160ms ease; }
+  .field:focus { outline: none; box-shadow: inset 0 0 0 1px #8b8b93; }
+  .field::placeholder { color: #55555c; }
+
+  .seg { display: inline-grid; grid-auto-flow: column; gap: 2px; padding: 3px; border-radius: 12px; background: #0b0b0d; box-shadow: inset 0 0 0 1px #232326; }
+  .seg button { position: relative; height: 34px; padding: 0 12px; border-radius: 9px; font-size: 13px; color: var(--color-mist); transition: color 150ms ease; }
+  .seg button[aria-pressed="true"] { color: var(--color-porcelain); }
+  .seg .seg-thumb { position: absolute; inset: 0; border-radius: 9px; background: #1e1e21; box-shadow: inset 0 0 0 1px #303034, inset 0 1px 0 rgba(255,255,255,0.06); z-index: -1; }
+
+  .hairline { height: 1px; background: linear-gradient(90deg, transparent, #2a2a2d 12%, #2a2a2d 88%, transparent); }
+}
+
+input[type="range"].rail { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; }
+input[type="range"].rail::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, #4d8dff var(--p, 50%), #2a2a2d var(--p, 50%)); border-radius: 2px; }
+input[type="range"].rail::-moz-range-track { height: 2px; background: #2a2a2d; }
+input[type="range"].rail::-moz-range-progress { height: 2px; background: #4d8dff; }
+input[type="range"].rail::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #b9b9c1 60%, #8a8a92); box-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+input[type="range"].rail::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #b9b9c1 60%, #8a8a92); }
+
+@keyframes rise { from { transform: translateY(102%); } to { transform: none; } }
+.reveal-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.reveal-line > span { display: block; animation: rise 1100ms var(--ease-out) both; }
+.reveal-line:nth-child(2) > span { animation-delay: 120ms; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.fade { animation: fade 900ms ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line > span, .fade { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+@media (pointer: coarse) {
+  .btn-sm { height: 44px; }
+  .seg button { height: 40px; }
+  footer nav a, header a[aria-label="Exodiuspay home"] { padding-block: 10px; }
+}
+
+/* ── native feel on phones ── */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: linear-gradient(180deg, #ffffff 0%, #e4e4e8 100%); }
+  .btn-quiet:hover { background: #19191c; }
+}
+button, a, [role="button"], label, summary { touch-action: manipulation; }
+button, [role="button"], .seg, .btn { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.btn-quiet:active { background: #1d1d20; }
+@media (pointer: coarse) {
+  /* iOS zooms into inputs under 16px and never zooms back */
+  input, textarea, select { font-size: 16px !important; }
+}
